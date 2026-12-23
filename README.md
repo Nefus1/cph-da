@@ -5,10 +5,11 @@ drafting memo in Word and PDF. It runs with or without the [CPH hub](https://git
 The interview and builder come from [cph-da PR #6](https://github.com/Nefus1/cph-da/pull/6)
 at `ffbb666`.
 
-In **Package Management** install
-`https://github.com/Nefus1/cph-da#egg=docassemble.cphmsaca` on branch
-`package/msa-ca`. Open `/start/cphmsaca/ca_msa`. The full interview ID is
-`docassemble.cphmsaca:ca_msa.yml`.
+Download the [package ZIP](https://github.com/Nefus1/cph-da/archive/refs/heads/package/msa-ca.zip)
+from `package/msa-ca`. Upload it in Docassemble **Package Management**
+and open `/start/cphmsaca/ca_msa`. The full interview ID is
+`docassemble.cphmsaca:ca_msa.yml`. Use the ZIP for updates too. Docassemble
+can treat two Git installs from the same repository URL as the same package.
 
 Edit this branch to release an update. Bump the version in `pyproject.toml`
 and `docassemble/cphmsaca/__init__.py` together, run the checks below, and
