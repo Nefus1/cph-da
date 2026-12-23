@@ -1,0 +1,23 @@
+.cph-category {
+  margin: 1.5rem 0;
+}
+.cph-hub-card {
+  border: 1px solid #d9dee3;
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.cph-hub-card h3 {
+  margin-top: 0;
+}
+.cph-hub-card p:last-child {
+  margin-bottom: 0;
+}
+.cph-warning {
+  border-left: 4px solid #b5651d;
+  background: #fdf5ec;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0.25rem;
+  font-size: 0.95rem;
+}

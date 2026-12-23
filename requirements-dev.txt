@@ -1,0 +1,5 @@
+pytest
+pyyaml
+mako
+dayamlchecker
+build
