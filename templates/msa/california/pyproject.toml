@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docassemble.cphmsaca"
+version = "0.1.0"
+description = "California marital settlement agreement and attorney drafting memo"
+authors = [{name = "CPH"}]
+readme = "README.md"
+dependencies = ["python-dateutil"]
+
+[tool.setuptools]
+include-package-data = false
+packages = ["docassemble.cphmsaca"]
+
+[tool.setuptools.package-data]
+"docassemble.cphmsaca" = ["data/questions/*.yml", "data/static/*", "data/templates/*"]
