@@ -1,0 +1,46 @@
+---
+metadata:
+  title: CPH Template Hub
+  short title: CPH Hub
+  description: |
+    Browse CPH document templates and start an installed interview.
+---
+include:
+  - cph_shared.yml
+---
+modules:
+  - .catalog
+---
+id: hub
+mandatory: True
+question: CPH Template Hub
+subquestion: |
+  Choose a template to start a new matter. To resume a saved matter,
+  open **My interviews** from the menu.
+
+  % for title, entries in template_categories():
+  <section class="cph-category">
+  <h2 class="h5">${ title | h }</h2>
+  % if not entries:
+  <p class="text-muted">No templates published yet.</p>
+  % endif
+  % for entry in entries:
+  <div class="cph-hub-card">
+  <h3 class="h6">${ entry['title'] | h }</h3>
+  <p>${ entry['summary'] | h }</p>
+  % if entry.get('time'):
+  <p class="small">${ entry['time'] | h }</p>
+  % endif
+  % if entry['installed']:
+  <a class="btn btn-primary" href="${ interview_url(i=entry['interview'], new_session=1) | h }">Start interview</a>
+  % else:
+  <p class="text-muted">This template is not installed on this server.</p>
+  % endif
+  </div>
+  % endfor
+  </section>
+  % endfor
+
+  <div class="cph-warning">
+  These interviews assemble drafts for attorney review. They do not provide legal advice.
+  </div>

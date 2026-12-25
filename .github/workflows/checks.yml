@@ -1,0 +1,37 @@
+name: Template hub checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  hub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: dayamlchecker --no-url-check docassemble/cphda/data/questions/*.yml
+      - run: python -m pytest -q
+      - run: python -m build --wheel
+      - name: Test installation without template packages
+        run: |
+          python -m pip install --no-deps dist/*.whl
+          cd "$RUNNER_TEMP"
+          python - <<'PY'
+          from importlib.resources import files
+          from docassemble.cphda.catalog import template_categories
+          assert (files("docassemble.cphda") / "data/questions/hub.yml").is_file()
+          assert not any(e["installed"] for _, group in template_categories() for e in group)
+          PY
+      - name: Check all package entry points from installed distributions
+        run: |
+          python -m pip install --no-deps templates/*/*/
+          cd "$RUNNER_TEMP"
+          python - <<'PY'
+          from docassemble.cphda.catalog import template_categories
+          assert all(e["installed"] for _, group in template_categories() for e in group)
+          PY

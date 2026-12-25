@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docassemble.cphda"
+version = "0.2.0"
+description = "CPH Docassemble template catalog and interview launcher"
+authors = [{name = "CPH"}]
+readme = "README.md"
+
+[tool.setuptools]
+include-package-data = false
+packages = ["docassemble.cphda"]
+
+[tool.setuptools.package-data]
+"docassemble.cphda" = ["data/questions/*.yml", "data/static/*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
